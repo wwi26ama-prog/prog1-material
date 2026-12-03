@@ -10,16 +10,23 @@ ZUSATZBEDINGUNG: Die Funktion muss rekursiv sein!
 // jeweils das größere der beiden Elemente enthält.
 // Falls eine Position nur in einer Liste vorkommt, gilt dieses Element als das größere.
 func MaxElements(l1, l2 []int) []int {
-	if len(l1) == 0 {
-		return l2
-	}
-	if len(l2) == 0 {
-		return l1
+	result := []int{}
+
+	min := len(l1)
+	if len(l2) < min {
+		min = len(l2)
 	}
 
-	greater := l1[0]
-	if l2[0] > greater {
-		greater = l2[0]
+	for i := range min {
+		if l1[i] > l2[i] {
+			result = append(result, l1[i])
+		} else {
+			result = append(result, l2[i])
+		}
 	}
-	return append([]int{greater}, MaxElements(l1[1:], l2[1:])...)
+
+	result = append(result, l1[min:]...)
+	result = append(result, l2[min:]...)
+
+	return result
 }
