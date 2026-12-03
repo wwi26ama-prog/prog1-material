@@ -1,15 +1,17 @@
 package suit
 
 // Suit repräsentiert die Farbe einer Spielkarte.
-type Suit string
+type Suit int
 
 const (
-	Karo  Suit = "♦"
-	Herz  Suit = "❤"
-	Pik   Suit = "♠"
-	Kreuz Suit = "♣"
+	Karo Suit = iota
+	Herz
+	Pik
+	Kreuz
 )
 
 func (s Suit) String() string {
-	return string(s)
+	symbols := [4]string{"♦", "❤", "♠", "♣"}
+
+	return symbols[s]
 }
