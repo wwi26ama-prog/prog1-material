@@ -3,7 +3,6 @@ package aufgabe4
 /*
 AUFGABENSTELLUNG: Vervollständigen Sie die hier definierte Funktion.
 MAX. PUNKTE: 10
-ZUSATZBEDINGUNG: Die Funktion muss rekursiv sein!
 */
 
 // MaxElements erwartet zwei int-Listen und liefert eine Liste, die an jeder Position
@@ -11,22 +10,17 @@ ZUSATZBEDINGUNG: Die Funktion muss rekursiv sein!
 // Falls eine Position nur in einer Liste vorkommt, gilt dieses Element als das größere.
 func MaxElements(l1, l2 []int) []int {
 	result := []int{}
-
-	min := len(l1)
-	if len(l2) < min {
-		min = len(l2)
-	}
-
-	for i := range min {
-		if l1[i] > l2[i] {
-			result = append(result, l1[i])
-		} else {
-			result = append(result, l2[i])
+	for i := 0; i < len(l1) && i < len(l2); i++ {
+		greater := l1[i]
+		if l2[i] > greater {
+			greater = l2[i]
 		}
+		result = append(result, greater)
 	}
-
-	result = append(result, l1[min:]...)
-	result = append(result, l2[min:]...)
-
+	if len(l1) > len(l2) {
+		result = append(result, l1[len(l2):]...)
+	} else {
+		result = append(result, l2[len(l1):]...)
+	}
 	return result
 }

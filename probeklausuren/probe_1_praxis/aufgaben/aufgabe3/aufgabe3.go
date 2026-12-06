@@ -8,5 +8,6 @@ MAX. PUNKTE: 10
 // LongestOddRun erwartet eine Liste von Zahlen und liefert die Länge der
 // längsten Folge direkt aufeinanderfolgender ungerader Zahlen.
 func LongestOddRun(list []int) int {
+	// TODO
 	return 0
 }

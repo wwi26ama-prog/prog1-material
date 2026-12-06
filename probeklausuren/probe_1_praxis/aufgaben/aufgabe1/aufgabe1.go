@@ -9,5 +9,6 @@ MAX. PUNKTE: 10
 // das kürzeste Element, das mit der Buchstabenfolge "abc" beginnt.
 // Liefert den leeren String, falls es kein solches Element gibt.
 func ShortestAbc(list []string) string {
+	// TODO
 	return ""
 }

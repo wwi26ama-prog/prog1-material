@@ -9,5 +9,6 @@ MAX. PUNKTE: 10
 // jeweils das größere der beiden Elemente enthält.
 // Falls eine Position nur in einer Liste vorkommt, gilt dieses Element als das größere.
 func MaxElements(l1, l2 []int) []int {
+	// TODO
 	return []int{}
 }
