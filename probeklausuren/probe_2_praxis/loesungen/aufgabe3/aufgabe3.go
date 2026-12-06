@@ -10,12 +10,11 @@ import "math"
 // CountSquares erwartet eine Liste von Zahlen.
 // CountSquares liefert die Anzahl der Quadratzahlen in der Liste.
 func CountSquares(list []int) int {
-	if len(list) == 0 {
-		return 0
-	}
-	head, result := list[0], CountSquares(list[1:])
-	if IsSquare(head) {
-		result++
+	result := 0
+	for _, n := range list {
+		if IsSquare(n) {
+			result++
+		}
 	}
 	return result
 }

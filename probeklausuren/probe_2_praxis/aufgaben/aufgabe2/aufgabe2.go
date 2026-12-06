@@ -9,5 +9,7 @@ package aufgabe2
 // der aus s entsteht, indem alle Ziffern entfernt werden.
 // Alle anderen Zeichen sollen unverändert bleiben.
 func FilterDigits(s string) string {
-	return ""
+	result := ""
+	// TODO
+	return result
 }
